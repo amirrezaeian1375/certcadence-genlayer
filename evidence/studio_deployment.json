@@ -1,0 +1,128 @@
+{
+  "evidence_type": "live_genlayer_studio_deployment",
+  "network": {
+    "name": "GenLayer Studio (Studionet)",
+    "chain_id": 61999,
+    "rpc_url": "https://studio.genlayer.com/api",
+    "explorer_base_url": "https://explorer-studio.genlayer.com"
+  },
+  "contract": {
+    "name": "CertCadence",
+    "source_path": "contracts/certcadence.py",
+    "source_sha256_lf": "44e100755bbc758367191c8a60d9122b9e0bd408a44c8dd75cfe2ef9fe25e0eb",
+    "genvm_header": "v0.4.0",
+    "depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
+    "address": "0x0f93D49279286AcaaDF49129F842658AfA1a983c",
+    "explorer_contract_url": "https://explorer-studio.genlayer.com/address/0x0f93D49279286AcaaDF49129F842658AfA1a983c",
+    "deployer": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f"
+  },
+  "transactions": [
+    {
+      "step": "deploy",
+      "action": "Deploy CertCadence contract",
+      "tx_hash": "0x76e1cbb8daff3c2146571cfe7db2e7ae4c93f29d35a33c76246835c1988d3632",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x76e1cbb8daff3c2146571cfe7db2e7ae4c93f29d35a33c76246835c1988d3632",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    },
+    {
+      "step": "register_authority",
+      "action": "register_authority('letsencrypt', 'Let\\'s Encrypt', 'https://letsencrypt.org/docs/profiles/')",
+      "tx_hash": "0xd0a7fc70cedf6a68a8be29875e6e0114ac98cac8004c76ec0ccae5b53eada748",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd0a7fc70cedf6a68a8be29875e6e0114ac98cac8004c76ec0ccae5b53eada748",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    },
+    {
+      "step": "audit_schedule_0_safe",
+      "action": "audit_schedule('letsencrypt', 'tlsserver', 'DNS', 10, 480, 34)",
+      "tx_hash": "0x3e09af2b6ae471a7de91dbaaf400e679925c5dc6a4cfbc21bd070c1c0ba46b73",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3e09af2b6ae471a7de91dbaaf400e679925c5dc6a4cfbc21bd070c1c0ba46b73",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    },
+    {
+      "step": "audit_schedule_1_cadence_unsafe",
+      "action": "audit_schedule('letsencrypt', 'shortlived', 'IP', 2, 120, 35)",
+      "tx_hash": "0xd5ecc3a4752b5102a4163019ecde606e9835fc9536b35fb6dda9847ee327e375",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd5ecc3a4752b5102a4163019ecde606e9835fc9536b35fb6dda9847ee327e375",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    }
+  ],
+  "verified_onchain_reads": {
+    "get_authority_letsencrypt": {
+      "authority_id": "letsencrypt",
+      "ca_name": "Let's Encrypt",
+      "docs_url": "https://letsencrypt.org/docs/profiles/",
+      "registrant": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f"
+    },
+    "get_audit_count": 2,
+    "audit_0": {
+      "is_schedule_safe": true,
+      "data": {
+        "actual_lead_hours": 600,
+        "annual_renewals": 19,
+        "authority_id": "letsencrypt",
+        "ca_name": "Let's Encrypt",
+        "caller": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f",
+        "docs_url": "https://letsencrypt.org/docs/profiles/",
+        "id": 0,
+        "identifier_type": "DNS",
+        "max_renewal_hours": 712,
+        "min_lead_pct": 34,
+        "profile_name": "tlsserver",
+        "published_profile": {
+          "max_names": 25,
+          "status": "ACTIVE",
+          "supports_dns": true,
+          "supports_ip": false,
+          "validity_unit": "DAYS",
+          "validity_value": 45
+        },
+        "renewal_every_hours": 480,
+        "required_lead_hours": 368,
+        "san_count": 10,
+        "schedule_safe": true,
+        "shortfall_hours": 0,
+        "slack_hours": 232,
+        "supporting_quote": "Validity Period 45 days Revocation Information CRL Max Names 25 Identifier Types DNS",
+        "validity_hours": 1080,
+        "verdict": "SAFE"
+      }
+    },
+    "audit_1": {
+      "is_schedule_safe": false,
+      "data": {
+        "actual_lead_hours": 40,
+        "annual_renewals": 73,
+        "authority_id": "letsencrypt",
+        "ca_name": "Let's Encrypt",
+        "caller": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f",
+        "docs_url": "https://letsencrypt.org/docs/profiles/",
+        "id": 1,
+        "identifier_type": "IP",
+        "max_renewal_hours": 104,
+        "min_lead_pct": 35,
+        "profile_name": "shortlived",
+        "published_profile": {
+          "max_names": 25,
+          "status": "ACTIVE",
+          "supports_dns": true,
+          "supports_ip": true,
+          "validity_unit": "HOURS",
+          "validity_value": 160
+        },
+        "renewal_every_hours": 120,
+        "required_lead_hours": 56,
+        "san_count": 2,
+        "schedule_safe": false,
+        "shortfall_hours": 16,
+        "slack_hours": 0,
+        "supporting_quote": "Validity Period 160 hours Revocation Information CRL Max Names 25 Identifier Types DNS, IP",
+        "validity_hours": 160,
+        "verdict": "CADENCE_UNSAFE"
+      }
+    }
+  }
+}
